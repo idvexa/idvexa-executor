@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IDVexa 本地安全测试页面</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; background: #f5f7fb; color: #172033; }
+      main { background: white; padding: 28px; border-radius: 14px; box-shadow: 0 8px 24px #17203318; }
+      button { padding: 10px 16px; border: 0; border-radius: 8px; background: #2457d6; color: white; cursor: pointer; }
+      code { background: #eef2ff; padding: 3px 6px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>IDVexa 本地安全测试页面</h1>
+      <p id="message">准备开始</p>
+      <p>当前阶段：<code data-idvexa-state="ready" id="state">ready</code></p>
+      <button id="advance" type="button">进入下一阶段</button>
+      <button id="set-unexpected" type="button">切换为未知页面</button>
+      <button id="set-user-action" type="button">切换为客户操作</button>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const scenario = params.get("scenario") || "success";
+      let state = "ready";
+      const stateNode = document.getElementById("state");
+      const message = document.getElementById("message");
+      const copy = {
+        ready: "准备开始",
+        processing: "正在处理",
+        completed: "处理完成",
+        "user-action-required": "请客户本人完成验证",
+        unexpected: "无法识别的测试页面",
+      };
+      function render(next) {
+        state = next;
+        stateNode.dataset.idvexaState = next;
+        stateNode.textContent = next;
+        message.textContent = copy[next] || copy.unexpected;
+      }
+      document.getElementById("advance").addEventListener("click", () => {
+        if (state === "ready") return render("processing");
+        if (state !== "processing") return;
+        if (scenario === "waiting_customer") return render("user-action-required");
+        if (scenario === "unexpected") return render("unexpected");
+        return render("completed");
+      });
+      document.getElementById("set-unexpected").addEventListener("click", () => render("unexpected"));
+      document.getElementById("set-user-action").addEventListener("click", () => render("user-action-required"));
+    </script>
+  </body>
+</html>

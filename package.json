@@ -1,0 +1,27 @@
+{
+  "name": "idvexa-executor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx src/index.ts",
+    "fixture": "tsx scripts/start-fixture.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "unit": "tsx --test tests/unit.test.ts",
+    "integration": "tsx --test tests/integration.test.ts",
+    "e2e": "tsx --test tests/e2e.test.ts",
+    "test": "pnpm typecheck && pnpm unit && pnpm integration && pnpm e2e",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
